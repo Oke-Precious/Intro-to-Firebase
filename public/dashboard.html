@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Auth Portal</title>
+  <meta name="description" content="Your secure dashboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background animations -->
+  <div class="bg-gradient-mesh"></div>
+  <div class="glowing-orb orb-1"></div>
+  <div class="glowing-orb orb-2"></div>
+
+  <!-- Toast Alerts Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- Signed-in Profile Dashboard -->
+    <div id="dashboard-container" class="dashboard-container" style="display: block;">
+      <div class="profile-avatar-container">
+        <div id="profile-avatar-placeholder" class="profile-avatar-placeholder">U</div>
+        <img id="profile-avatar" class="profile-avatar" src="" alt="User Avatar" style="display: none;">
+      </div>
+
+      <h1 id="profile-name-text" class="profile-name">Loading Profile...</h1>
+      <p id="profile-email-text" class="profile-email">---</p>
+
+      <div class="profile-details-grid">
+        <div class="detail-card">
+          <div class="detail-label">User ID</div>
+          <div id="detail-uid" class="detail-value">---</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Provider</div>
+          <div id="detail-method" class="detail-value">---</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Created</div>
+          <div id="detail-created" class="detail-value">---</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Last Logged In</div>
+          <div id="detail-last-login" class="detail-value">---</div>
+        </div>
+      </div>
+
+      <button id="logout-btn" class="logout-btn">Sign Out</button>
+    </div>
+
+  </div>
+</body>
+  
+
+</html>
+
+<!-- akshat-patel28 -->

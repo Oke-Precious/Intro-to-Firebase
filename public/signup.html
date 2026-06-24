@@ -28,10 +28,10 @@
           <p>Get started with your free profile</p>
         </div>
 
-        <form id="signup-form">
+        <div id="signup-form">
           <!-- Full Name -->
           <div class="input-group">
-            <input type="text" id="signup-name" class="auth-input" placeholder="Full Name" required autocomplete="name">
+            <input type="text" id="fullName" class="auth-input" placeholder="Full Name" required autocomplete="name">
             <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
               stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round"
@@ -41,7 +41,7 @@
 
           <!-- Email -->
           <div class="input-group">
-            <input type="email" id="signup-email" class="auth-input" placeholder="Email Address" required
+            <input type="email" id="email" class="auth-input" placeholder="Email Address" required
               autocomplete="username">
             <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
               stroke="currentColor" stroke-width="2">
@@ -52,7 +52,7 @@
 
           <!-- Password -->
           <div class="input-group">
-            <input type="password" id="signup-password" class="auth-input" placeholder="Password" required
+            <input type="password" id="password" class="auth-input" placeholder="Password" required
               autocomplete="new-password">
             <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
               stroke="currentColor" stroke-width="2">
@@ -62,10 +62,9 @@
             <div id="pass-strength-hint" class="validation-hint">Min 6 characters</div>
           </div>
 
-          
+
           <div class="input-group">
-            <input type="password" id="signup-confirm-password" class="auth-input" placeholder="Confirm Password"
-              required autocomplete="new-password">
+            <input type="password" id="confirmPassword" class="auth-input" placeholder="Confirm Password">
             <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
               stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round"
@@ -74,13 +73,14 @@
             <div id="pass-match-hint" class="validation-hint">Passwords must match</div>
           </div>
 
-          
-          <button type="submit" id="signup-submit-btn" class="submit-btn">Create Account</button>
 
-          
+          <button type="submit" id="signup-submit-btn" class="submit-btn" onclick="createAccount()">Create
+            Account</button>
+
+
           <div class="divider">or signup with</div>
 
-          
+
           <button type="button" id="google-signup-btn" onclick="signWithGoogle()" class="social-btn">
             <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -106,9 +106,9 @@
             </svg>
             GitHub
           </button>
-        </form>
+        </div>
 
-        
+
         <div class="switch-text">
           Already have an account?
           <a href="index.html" class="switch-link">Sign In</a>
@@ -120,7 +120,7 @@
   <script type="module">
     // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, GithubAuthProvider, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
     // import { getAuth } from "firebase/auth"; changed the firebase auth there to the link from the initialize app and then changed firebase-app.js there to firebase-auth.js
     // TODO: Add SDKs for Firebase products that you want to use
     // https://firebase.google.com/docs/web/setup#available-libraries
@@ -178,6 +178,35 @@
     }
     window.signWithGithub = signWithGithub;
 
+    const createAccount = () => {
+      // alert('work')
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value
+      const confirmPassword = document.getElementById('confirmPassword').value
+      const fullName = document.getElementById('fullName').value
+      // alert(email, password);
+      if (email === '' || password === '' || fullName === '' || confirmPassword === '') {
+        alert('enter you details')
+      }
+      else if (password != confirmPassword) {
+        alert('enter correct details')
+      }
+      else {
+        createUserWithEmailAndPassword(auth, email, password)
+          .then((userCredential) => {
+            const user = userCredential.user;
+            console.log(user);
+            
+          })
+          .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            
+          });
+      }
+
+    }
+    window.createAccount = createAccount;
   </script>
 
 </body>

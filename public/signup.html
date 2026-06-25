@@ -185,13 +185,21 @@
       const confirmPassword = document.getElementById('confirmPassword').value
       const fullName = document.getElementById('fullName').value
       // alert(email, password);
-      if (email === '' || password === '' || fullName === '' || confirmPassword === '') {
+      if (email.trim() === '' || password.trim() === '' || fullName.trim() === '' || confirmPassword.trim() === '') {
         alert('enter you details')
       }
       else if (password != confirmPassword) {
-        alert('enter correct details')
+        alert('Password not match')
       }
       else {
+        const userObj = {
+          email,
+          password,
+          confirmPassword,
+          password
+        }
+        console.log(userObj);
+        
         createUserWithEmailAndPassword(auth, email, password)
           .then((userCredential) => {
             const user = userCredential.user;
@@ -201,6 +209,12 @@
           .catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
+            console.log(errorCode);
+            console.log(errorMessage);
+            if (errorCode === 'auth/invalid-email') {
+              alert('enter valid email address')
+            }
+            
             
           });
       }

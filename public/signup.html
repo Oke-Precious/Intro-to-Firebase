@@ -149,6 +149,9 @@
         .then((result) => {
           const user = result.user;
           console.log(user);
+          setTimeout(() => {
+            window.location.href = "dashboard.html"
+          }, 1500);
           // window.location.href = 'dashboard.html';
 
         })

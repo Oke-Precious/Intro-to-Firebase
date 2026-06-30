@@ -4,60 +4,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Auth Portal</title>
-  <meta name="description" content="Your secure dashboard.">
-  <link rel="stylesheet" href="style.css">
+  <title>Document</title>
 </head>
 
 <body>
-
-  <!-- Background animations -->
-  <div class="bg-gradient-mesh"></div>
-  <div class="glowing-orb orb-1"></div>
-  <div class="glowing-orb orb-2"></div>
-
-  <!-- Toast Alerts Container -->
-  <div id="toast-container" class="toast-container"></div>
-
-  <!-- Main Container -->
-  <div class="app-container">
-
-    <!-- Signed-in Profile Dashboard -->
-    <div id="dashboard-container" class="dashboard-container" style="display: block;">
-      <div class="profile-avatar-container">
-        <div id="profile-avatar-placeholder" class="profile-avatar-placeholder">U</div>
-        <img id="profile-avatar" class="profile-avatar" src="" alt="User Avatar" style="display: none;">
-      </div>
-
-      <h1 id="profile-name-text" class="profile-name">Loading Profile...</h1>
-      <p id="profile-email-text" class="profile-email">---</p>
-
-      <div class="profile-details-grid">
-        <div class="detail-card">
-          <div class="detail-label">User ID</div>
-          <div id="detail-uid" class="detail-value">---</div>
-        </div>
-        <div class="detail-card">
-          <div class="detail-label">Provider</div>
-          <div id="detail-method" class="detail-value">---</div>
-        </div>
-        <div class="detail-card">
-          <div class="detail-label">Created</div>
-          <div id="detail-created" class="detail-value">---</div>
-        </div>
-        <div class="detail-card">
-          <div class="detail-label">Last Logged In</div>
-          <div id="detail-last-login" class="detail-value">---</div>
-        </div>
-      </div>
-
-      <button id="logout-btn" class="logout-btn">Sign Out</button>
-    </div>
-
-  </div>
+  <h1>Dashboard</h1>
+  <input type="text" id="msg">
+  <button onclick="send()">send</button>
+  <div id="show"></div>
 </body>
-  
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAFa9FgU_moNl55_P23q6t56v-Y5SoomVM",
+    authDomain: "intro-to-firebase-f2b51.firebaseapp.com",
+    projectId: "intro-to-firebase-f2b51",
+    storageBucket: "intro-to-firebase-f2b51.firebasestorage.app",
+    messagingSenderId: "946373152382",
+    appId: "1:946373152382:web:53466fd081e58a7e7bd22f"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth();
+  const db = getDatabase();
+  let userName;
+  let email;
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log(user);
+      userName = user.displayName;
+      email = user.email;
+      show.innerHTML = `<p>Welcome ${userName}</p>
+                        <p>Your Email is ${email}</p>`
+      // console.log(userName, email);
+
+
+    } else {
+      setTimeout(() => {
+
+        window.location.href = 'index.html';
+      }, 1000);
+    }
+  });
+
+  const send = () => {
+    // alert('work')
+    let message = document.getElementById('msg').value;
+    if (message.trim() == '') {
+      alert('input is empty')
+    } else {
+      console.log(message);
+      set(ref(db, 'users/' + userId), {
+        username: name,
+        email: email,
+        profile_picture: imageUrl
+      });
+
+    }
+
+  }
+  window.send = send;
+
+</script>
 
 </html>
-
-<!-- akshat-patel28 -->
